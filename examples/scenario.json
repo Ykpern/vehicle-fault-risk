@@ -1,0 +1,25 @@
+{
+  "alert_threshold": 0.5,
+  "samples": [
+    {
+      "temperature": 90,
+      "vibration": 2,
+      "voltage": 12
+    },
+    {
+      "temperature": 130,
+      "vibration": 5,
+      "voltage": 10
+    },
+    {
+      "temperature": 125,
+      "vibration": 6,
+      "voltage": 10
+    },
+    {
+      "temperature": 90,
+      "vibration": 2,
+      "voltage": 12
+    }
+  ]
+}
