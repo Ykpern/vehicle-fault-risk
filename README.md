@@ -94,7 +94,7 @@ cd vehicle-fault-risk
 python report_cli.py --input examples/scenario.json --output report.json
 ```
 
-The report prints to stdout; `--output` also saves JSON.
+The report prints UTF-8 JSON; `--output` also saves it.
 
 ## Explore a different input
 
@@ -143,7 +143,7 @@ python batch_runner.py examples/batch.json --workers 2
 ```
 
 - Read: `GET /api/info`, `GET /api/scenario`
-- Execute: `POST /api/run`, `POST /api/batch` (body: `{"items": [...], "workers": 2}`)
+- Execute: `POST /api/run`, `POST /api/batch` (body: `{"items": [...], "workers": 2}`). POST request bodies are limited to 256 KiB, with a five-second socket read timeout.
 - Batch: ID + scenario per entry; 16 items, 4 workers maximum. Ordered results, isolated failures, successful-input SHA-256 fingerprints.
 
 Raw HTTP request in PowerShell:
