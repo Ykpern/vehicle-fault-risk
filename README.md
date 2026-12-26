@@ -8,20 +8,29 @@ Noisy telemetry can produce short-lived warnings. This prototype compares a tran
 
 The fault model combines temperature, vibration and voltage contributions in a bounded logistic score. The report identifies elevated intervals. The state machine requires consecutive samples above the threshold before activation, then clears at a lower threshold to avoid rapid toggles.
 
+### Debounced synthetic warning state
+
+This chart shows how the independent model turns a synthetic score into a persistent alert with separate activation and clearance conditions.
+
 ```mermaid
 flowchart TD
-    A["Synthetic sensor readings"]
-    B["Calculate logistic risk scores"]
-    C["Debounce alarm transitions"]
-    D["Fault risk and state report"]
-    A --> B
-    A --> C
-    B --> D
-    C --> D
-    D --> E["CLI or local HTTP response"]
+    START["Initialize inactive warning and breach counter"] --> A
+    A["Temperature, vibration and voltage sample"] --> B["Compute logistic risk score"]
+    B --> C{"Score at or above activation limit?"}
+    C -->|Yes| D["Increment consecutive breach counter"]
+    C -->|No| E["Reset consecutive breach counter"]
+    D --> F{"At least two breaches and inactive?"}
+    F -->|Yes| G["Set active and record transition"]
+    F -->|No| H{"Already active and below clear limit?"}
+    E --> H
+    H -->|Yes| I["Clear and record transition"]
+    H -->|No| J["Keep prior alarm state"]
+    G --> K{"More readings?"}
+    I --> K
+    J --> K
+    K -->|Yes| A
+    K -->|No| L["Risk series and final alarm state"]
 ```
-
-The two branches use the same input. `fault_state_machine.py` contributes its own findings to the report assembled by `risk_session.py`, so the results can be inspected side by side.
 
 ## Getting started
 
